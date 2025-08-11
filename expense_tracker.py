@@ -20,10 +20,12 @@ def main():
         if option == 'quit':
             sys.exit()
         elif option == 'add':
-            description = entry_list[1]
+            description = entry_list[1].capitalize()
             amount = entry_list[3]
             add_expense(description, amount)
-            
+        elif option == 'list':
+            list()
+
         else: 
             print(f"{RED}{entry}: command not found{RESET}")
             
@@ -45,6 +47,16 @@ def add_expense(description: str, amount: str):
         csv_writer.writerows(data)
     
     print(f"{GREEN}Expense added successfully (ID: {id}){RESET}")
+
+def list():
+    try:
+        with open('data.csv', 'r', newline='') as csvfile:
+            csv_reader = csv.reader(csvfile)
+            print(f"{'ID':8}{'Date':12}{'Description':20}{'Amount'}")
+            for row in csv_reader:
+                print(f'{row[0]:8}{row[1]:12}{row[2]:20}{row[3]}')
+    except:
+        print('Empty list')
 
 if __name__ == "__main__":
     main()
