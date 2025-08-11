@@ -25,7 +25,8 @@ def main():
             add_expense(description, amount)
         elif option == 'list':
             list()
-
+        elif option == 'summary':
+            summary()
         else: 
             print(f"{RED}{entry}: command not found{RESET}")
             
@@ -55,6 +56,17 @@ def list():
             print(f"{'ID':8}{'Date':12}{'Description':20}{'Amount'}")
             for row in csv_reader:
                 print(f'{row[0]:8}{row[1]:12}{row[2]:20}{row[3]}')
+    except:
+        print('Empty list')
+
+def summary():
+    total = 0
+    try:
+        with open('data.csv', 'r', newline='') as csvfile:
+            csv_reader = csv.reader(csvfile)
+            for row in csv_reader:
+                total += float(row[3])
+        print(f'Total expenses: ${total}')
     except:
         print('Empty list')
 
