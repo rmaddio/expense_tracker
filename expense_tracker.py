@@ -1,6 +1,6 @@
 import csv
 import sys
-from datetime import date
+import datetime
 
 # Define ANSI escape codes for foreground colors and reset
 RED = '\033[91m'
@@ -26,7 +26,13 @@ def main():
         elif option == 'list':
             list()
         elif option == 'summary':
-            summary()
+            
+            
+            try:
+                month = entry_list[1]
+                summary(month)
+            except:
+                summary('0')
         else: 
             print(f"{RED}{entry}: command not found{RESET}")
             
@@ -41,7 +47,7 @@ def add_expense(description: str, amount: str):
     except:
         id = 1
 
-    data.append([id, str(date.today()), description, amount])
+    data.append([id, str(datetime.date.today()), description, amount])
 
     with open('data.csv', 'w', newline='') as csvfile:
         csv_writer = csv.writer(csvfile)
@@ -59,16 +65,26 @@ def list():
     except:
         print('Empty list')
 
-def summary():
+def summary(month: str = '0'):
     total = 0
     try:
         with open('data.csv', 'r', newline='') as csvfile:
             csv_reader = csv.reader(csvfile)
-            for row in csv_reader:
-                total += float(row[3])
-        print(f'Total expenses: ${total}')
+            if (month == '0'):
+                for row in csv_reader:
+                    total += float(row[3])
+                print(f'Total expenses: ${total}')
+            else:
+                num_month = int(month)
+                for row in csv_reader:
+                    if (int(row[1][5:7]) == num_month):
+                        total += float(row[3])
+                print(f'Total expenses for {datetime.date(2000,
+                                     num_month, 1).strftime("%B")}: ${total}')
     except:
         print('Empty list')
+    
+    
 
 if __name__ == "__main__":
     main()
