@@ -26,13 +26,14 @@ def main():
         elif option == 'list':
             list()
         elif option == 'summary':
-            
-            
             try:
                 month = entry_list[1]
                 summary(month)
             except:
                 summary('0')
+        elif option == 'delete':
+            id = entry_list[1]
+            delete_expense(id)
         else: 
             print(f"{RED}{entry}: command not found{RESET}")
             
@@ -84,7 +85,28 @@ def summary(month: str = '0'):
     except:
         print('Empty list')
     
+def delete_expense(id: str):
+    data = []
+    deleted = False
+    try:
+        with open('data.csv','r', newline='') as csvfile:
+            csv_reader = csv.reader(csvfile)
+            for row in csv_reader:
+                if (row[0] != id):
+                    data.append(row)
+                else:
+                    deleted = True
+        with open('data.csv', 'w', newline='') as csvfile:
+            csv_writer = csv.writer(csvfile)
+            csv_writer.writerows(data)         
+    except:
+        print('Empty list')
     
+    if deleted:
+        print(f'{GREEN}Expense deleted successfully{RESET}')
+    else:
+        print(f'{RED}ID: {id} not found{RESET}')
+
 
 if __name__ == "__main__":
     main()
